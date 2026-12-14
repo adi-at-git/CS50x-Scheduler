@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Apology
+{% endblock %}
+
+{% block main %}
+    <div class="image-container">
+        <img src="{{ url_for('static', filename='images/cloudy_.jpg') }}"
+             alt="{{ top }}"
+             class="img-fluid">
+        <div class="top-text">{{ top }}</div>
+        <div class="bottom-text">{{ bottom }}</div>
+    </div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <h1 class="text-center mb-4">Register</h1>
+    <form action="/register" method="post">
+        <div>
+            <input autocomplete="off" id="name" name="name" placeholder="Name" type="text" required>
+        </div>
+        <div>
+            <input autocomplete="off" id="username" name="username" placeholder="Username" type="text" required>
+        </div>
+        <div>
+            <input autocomplete="off" id="password" name="password" placeholder="Password" type="password" required>
+        </div>
+        <div>
+            <input autocomplete="off" id="confirmation" name="confirmation" placeholder="Confirm password" type="text" required>
+        </div>
+        <div>
+            <input type="radio" name="user_type" value="student" required>
+            Student
+            <input type="radio" name="user_type" value="teacher">
+            Teacher
+        </div>
+        <div id="subject-container" style="display:none; margin-top: 10px;">
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" placeholder="Enter subject">
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <script>
+        function toggleSubject(show) {
+            const subjectDiv = document.getElementById('subject-container');
+            if (show) {
+                subjectDiv.style.display = 'block';
+                document.getElementById('subject').setAttribute('required', 'required');
+            } else {
+                subjectDiv.style.display = 'none';
+                document.getElementById('subject').removeAttribute('required');
+            }
+        }
+
+        const radios = document.querySelectorAll('input[name="user_type"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.value === 'teacher' && radio.checked) {
+                    toggleSubject(true);
+                } else if (radio.checked) {
+                    toggleSubject(false);
+                }
+            });
+        });
+    </script>
+{% endblock %}

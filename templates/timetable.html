@@ -1,0 +1,42 @@
+{%extends "layout.html" %}
+{%block title%}
+    Schedule for students
+{%endblock%}
+
+{%block main%}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Schedule</h1>
+    <div class="table-responsive timetable-container">
+        <table class="table table-bordered table-hover align-middle text-center">
+            <thead class="table-success">
+                <tr>
+                    <th>Day</th>
+                    <th>10:00</th>
+                    <th>11:00</th>
+                    <th>12:00</th>
+                    <th>14:00</th>
+                    <th>15:00</th>
+                    <th>16:00</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] %}
+
+                {% for day in timetable %}
+                <tr>
+                    <th>{{ days[day.day | int] }}</th>
+
+                    <td>{{ day["10"] }}</td>
+                    <td>{{ day["11"] }}</td>
+                    <td>{{ day["12"] }}</td>
+                    <td>{{ day["14"] }}</td>
+                    <td>{{ day["15"] }}</td>
+                    <td>{{ day["16"] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{%endblock%}
